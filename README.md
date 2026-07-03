@@ -1,28 +1,28 @@
-# ConvertX Docker Setup
+# Configuración de ConvertX con Docker
 
-Self-hosted file converter supporting 1000+ formats with modern web interface.
+Conversor de archivos autohospedado que soporta más de 1000 formatos con interfaz web moderna.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-blue)](https://github.com/JLalib/convertx-docker)
-[![Docker](https://img.shields.io/badge/Docker-Image-blue)](https://ghcr.io/c4illin/convertx:latest)
-[![License](https://img.shields.io/badge/License-MIT-green)](https://github.com/c4illin/convertx/blob/main/LICENSE)
+[![GitHub](https://img.shields.io/badge/GitHub-Repositorio-blue)](https://github.com/JLalib/convertx-docker)
+[![Docker](https://img.shields.io/badge/Docker-Imagen-blue)](https://ghcr.io/c4illin/convertx:latest)
+[![License](https://img.shields.io/badge/Licencia-MIT-green)](https://github.com/c4illin/convertx/blob/main/LICENSE)
 
-## 📋 Overview
+## 📋 Descripción general
 
-ConvertX is an open-source, self-hosted file converter that supports over 1000 file formats including images, documents, videos, audio, 3D models, and vectors. Unlike online services (CloudConvert, Zamzar, etc.), ConvertX processes everything locally on your server, ensuring complete privacy and control over your data.
+ConvertX es un conversor de archivos de código abierto y autohospedado que soporta más de 1000 formatos de archivo, incluyendo imágenes, documentos, vídeos, audio, modelos 3D y vectores. A diferencia de los servicios en línea (CloudConvert, Zamzar, etc.), ConvertX procesa todo localmente en tu servidor, garantizando total privacidad y control sobre tus datos.
 
 ## ✨ Características principales
 
-- **1000+ formatos soportados**: Imágenes, documentos, vídeo, audio, 3D, vectores y más
-- **Interfaz web moderna**: UI intuitiva, responsive, con arrastre y suelta
+- **Más de 1000 formatos soportados**: Imágenes, documentos, vídeo, audio, 3D, vectores y más
+- **Interfaz web moderna**: UI intuitiva, responsive, con funcionalidad de arrastrar y soltar
 - **Sistema de cuentas**: Autenticación JWT, múltiples usuarios, historial privado
-- **Historial de conversiones**: Guarda todas las conversiones realizadas
+- **Historial de conversiones**: Guarda un registro de todas las conversiones realizadas
 - **Conversión por lotes**: Convierte múltiples archivos simultáneamente
-- **Aceleración FFmpeg**: ~472 formatos de vídeo y audio vía FFmpeg
-- **Procesamiento de imágenes**: 245+ conversiones con ImageMagick y GraphicsMagick
+- **Aceleración FFmpeg**: Aproximadamente 472 formatos de vídeo y audio mediante FFmpeg
+- **Procesamiento de imágenes**: Más de 245 conversiones con ImageMagick y GraphicsMagick
 - **Conversión de documentos**: 43+ formatos mediante Pandoc
 - **Soporte 3D**: 77+ formatos 3D mediante Assimp
-- **Vectorización de imágenes**: Potrace y VTracer para convertir raster a vector
-- **Conversión de emails**: Outlook MSG a EML y VCF a CSV
+- **Vectorización de imágenes**: Potrace y VTracer para convertir imágenes raster a vector
+- **Conversión de correos electrónicos**: Outlook MSG a EML y VCF a CSV
 - **Código abierto**: Licencia MIT, auditoría transparente
 
 ## 📋 Requisitos del sistema
@@ -31,14 +31,14 @@ ConvertX is an open-source, self-hosted file converter that supports over 1000 f
 - 2+ GB de RAM mínima para conversiones concurrentes
 - 10+ GB de espacio en disco para caché y procesamiento
 - Puerto 3000 disponible
-- CPU: Mejor rendimiento con multi-core (aceleración en FFmpeg)
+- CPU: Mejor rendimiento con múltiples núcleos (aceleración en FFmpeg)
 - Opcional: GPU para aceleración de vídeo
 
-> ⚠️ **Nota importante**: La imagen Docker es grande (~2 GB) porque incluye todos los conversores (FFmpeg, ImageMagick, Pandoc, etc.). La primera descarga puede tomar tiempo.
+> ⚠️ **Nota importante**: La imagen de Docker es grande (~2 GB) porque incluye todos los conversores (FFmpeg, ImageMagick, Pandoc, etc.). La primera descarga puede llevar algún tiempo.
 
 ## 🐳 Instalación
 
-### Opción 1: Docker Run (30 segundos)
+### Opción 1: Ejecutar con Docker Run (30 segundos)
 
 ```bash
 docker run -d \
@@ -63,7 +63,7 @@ services:
     volumes:
       - ./convertx-data:/app/data
     environment:
-      - JWT_SECRET=tu_secreto_secreto_aqui  # Cambiar por un valor seguro y aleatorio
+      - JWT_SECRET=tu_secreto_aqui  # Cambiar por un valor seguro y aleatorio
       - ACCOUNT_REGISTRATION=false
       - ALLOW_UNAUTHENTICATED=false
 
@@ -82,11 +82,11 @@ docker compose up -d
 
 | Variable | Valor por defecto | Descripción |
 |----------|-------------------|-------------|
-| `JWT_SECRET` | `una-ca…7890` | Secreto para firmar tokens JWT (debe ser cambiado a un valor seguro) |
-| `ACCOUNT_REGISTRATION` | `false` | Permitir registro de nuevos usuarios |
+| `JWT_SECRET` | `una-ca…7890` | Secreto para firmar tokens JWT (debe ser cambiado por un valor seguro y aleatorio) |
+| `ACCOUNT_REGISTRATION` | `false` | Permitir el registro de nuevos usuarios |
 | `ALLOW_UNAUTHENTICATED` | `false` | Permitir acceso sin autenticación (solo para localhost) |
-| `HTTP_ALLOWED` | `false` | Permitir acceso HTTP (debe ser false cuando se accede vía HTTPS) |
-| `HIDE_HISTORY` | `false` | Ocultar historial de conversiones |
+| `HTTP_ALLOWED` | `false` | Permitir acceso HTTP (debe ser false cuando se accede mediante HTTPS) |
+| `HIDE_HISTORY` | `false` | Ocultar el historial de conversiones |
 
 ### Configuración FFmpeg (aceleración de vídeo)
 
@@ -103,7 +103,7 @@ MAX_CONVERT_PROCESS=4
 
 ## 🚀 Primeros pasos
 
-1. **Crear primer usuario (administrador)**
+1. **Crear el primer usuario (administrador)**
    - Abre `http://localhost:3000` en tu navegador
    - Haz clic en "Sign up" o "Register"
    - El primer usuario registrado se convierte automáticamente en administrador
@@ -113,17 +113,17 @@ MAX_CONVERT_PROCESS=4
    - Inicia sesión con tu cuenta de administrador
    - Haz clic en "Convert" o arrastra un archivo
    - Selecciona el archivo a convertir
-   - Elige formato de destino
+   - Elige el formato de destino
    - Haz clic en "Convert"
    - Descarga el archivo convertido
 
 3. **Crear usuarios adicionales**
-   - Si `ACCOUNT_REGISTRATION=false`, solo el admin puede crear usuarios
-   - Ve a Settings → Users (si tienes acceso admin)
-   - Crea nuevo usuario con email y contraseña
+   - Si `ACCOUNT_REGISTRATION=false`, solo el administrador puede crear usuarios
+   - Ve a Settings → Users (si tienes acceso de administrador)
+   - Crea un nuevo usuario con email y contraseña
    - El usuario podrá ver su historial privado
 
-4. **Explorar historial**
+4. **Explorar el historial**
    - Haz clic en "History"
    - Verás todas tus conversiones anteriores
    - Puedes descargar conversiones repetidas sin reprocesar
@@ -150,7 +150,7 @@ convertx.tudominio.com {
 ```
 
 > **Importante**: Habilitar HTTP para HTTPS  
-> Si accedes vía HTTPS (con Caddy), deja `HTTP_ALLOWED=false` (valor por defecto). ConvertX detectará automáticamente HTTPS y permitirá el login.
+> Si accedes mediante HTTPS (con Caddy), deja `HTTP_ALLOWED=false` (valor por defecto). ConvertX detectará automáticamente HTTPS y permitirá el inicio de sesión.
 
 ### Acceso remoto seguro
 
@@ -161,12 +161,12 @@ convertx.tudominio.com {
 
 ## 🛠️ Gestión y mantenimiento
 
-### Ver logs
+### Ver registros
 ```bash
 docker compose logs -f convertx
 ```
 
-### Entrar al contenedor
+### Acceder al contenedor
 ```bash
 docker exec -it convertx bash
 ```
@@ -181,7 +181,7 @@ sudo chown -R $USER:$USER ./convertx-data
 docker exec convertx rm -rf /app/data/cache/*
 ```
 
-### Backup de configuración e historial
+### Respaldo de configuración e historial
 ```bash
 docker run --rm \
   -v convertx-data:/data \
@@ -195,14 +195,14 @@ docker compose pull
 docker compose up -d
 ```
 
-### Reiniciar servicio
+### Reiniciar el servicio
 ```bash
 docker compose restart convertx
 ```
 
 ## 📝 Licencia
 
-Este proyecto se basa en [ConvertX](https://github.com/c4illin/convertx) que está licenciado bajo la [MIT License](https://github.com/c4illin/convertx/blob/main/LICENSE).
+Este proyecto se basa en [ConvertX](https://github.com/c4illin/convertx) que está licenciado bajo la [Licencia MIT](https://github.com/c4illin/convertx/blob/main/LICENSE).
 
 ---
 
